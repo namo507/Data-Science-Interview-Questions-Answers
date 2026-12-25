@@ -1,35 +1,41 @@
-# Data-Science-Interview-Questions-Answers
-A Curated list of data science interview questions and answers
+# Data science interview practice
 
-[![GitHub license](https://img.shields.io/github/license/youssefHosni/Data-Science-Interview-Questions-Answers.svg)](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/blob/master/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/youssefHosni/Data-Science-Interview-Questions-Answers.svg)](https://GitHub.com/youssefHosni/Data-Science-Interview-Questions-Answers/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/youssefHosni/Data-Science-Interview-Questions-Answers.svg)](https://GitHub.com/youssefHosni/Data-Science-Interview-Questions-Answers/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/youssefHosni/Data-Science-Interview-Questions-Answers.svg)](https://GitHub.com/youssefHosni/Data-Science-Interview-Questions-Answers/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+Seven sets of questions cover the work between a raw table and a defensible modeling decision. This is a study fork of [Youssef Hosni’s question bank](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers), which grew out of his [LinkedIn series](https://www.linkedin.com/in/youssef-hosni-b2960b135/) and answers from the community.
 
-[![GitHub watchers](https://img.shields.io/github/watchers/youssefHosni/Data-Science-Interview-Questions-Answers.svg?style=social&label=Watch)](https://GitHub.com/youssefHosni/Data-Science-Interview-Questions-Answers/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/youssefHosni/Data-Science-Interview-Questions-Answers.svg?style=social&label=Fork)](https://GitHub.com/youssefHosni/Data-Science-Interview-Questions-Answers/network/)
-[![GitHub stars](https://img.shields.io/github/stars/youssefHosni/Data-Science-Interview-Questions-Answers.svg?style=social&label=Star)](https://GitHub.com/youssefHosni/Data-Science-Interview-Questions-Answers/stargazers/)
+## Try one case across three topics
 
+Suppose a classifier flags 20 of 1,000 records for review. Eight flagged records are true positives. An independent audit finds two more positives among the unflagged records. Would you change the threshold?
 
-I started an initiative on LinkedIn in which I post daily data science interview questions. For better access, the questions and answers will be updated in this repo.
-The questions can be divided into six categories: machine learning questions, deep learning questions, statistics questions, probability questions, python questions, and resume-based questions.  If you would like to participate in this questions and answers follow me on [LinkedIn](https://www.linkedin.com/in/youssef-hosni-b2960b135/)
+```mermaid
+flowchart TD
+    A["Check the unit of analysis"] --> B["Count errors and correct flags"]
+    B --> C["Calculate precision and recall"]
+    C --> D["Decide which errors cost more"]
+    D --> E["Explain the trade-off"]
+```
 
+1. **Check the table.** If one record appears in several review rows, a join can inflate the counts. Use [SQL and databases, Q1–2](SQL%20%26%20DB%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md) to explain which key should be unique.
+2. **Work the numbers.** Precision is 8/20, or **40%**. Recall is 8/10, or **80%**. Predicting no positives would still yield 99% accuracy while missing every positive. Compare your explanation with [machine learning, Q12 and Q17](Machine%20Learning%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md).
+3. **Challenge the sample.** What if only flagged records were reviewed? Without evidence about missed positives, recall would be unknown. [Statistics, Q5](Statistics%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md) provides a starting point for discussing selection bias.
 
-I started an intuitive on LinkedIn in May 2022 in which I post daily data science interview questions and the answers I got on each post I summarize them and post on the next day in another post. The questions are prepared by me, in addition to others that I received from my connections on LinkedIn. You are more than welcome to send me questions on my [LinkedIn](https://www.linkedin.com/in/youssef-hosni-b2960b135/) profile or email me & at Youssef.Hosni95@outlook.com.
+A useful closing answer names both the cost of missing a case and the number of reviews the team can handle. The counts alone cannot tell you the best threshold.
 
-The main goal of this intuitive is to revise the basics of data science, be prepared for your next interview, and know the expected questions in a data science interview. For better access, the questions and answers are gathered here in this GitHub repository and in these [medium articles](https://youssefraafat57.medium.com/list/data-science-interview-questions-6789a80bdb14). They will be updated with new questions daily.
+## More practice
 
-The questions are divided into seven categories:
+| Topic | Try explaining |
+| --- | --- |
+| [Python](Python%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md) | How should repeated values affect an array intersection? |
+| [Probability](Probability%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md) | When does a sequence of Bernoulli trials produce a binomial count? |
+| [Deep learning](Deep%20Learning%20Questions%20%26%20Answers%20for%20Data%20Scientists.md) | How would you recognize exploding gradients during training? |
+| [Project interviews](Resume%20Based%20Questions.md) | Which decision changed the course of a project, and what evidence informed it? |
 
-* [Machine Learning Interview Questions & Answers for Data Scientists](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/blob/main/Machine%20Learning%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md)
-* [Deep Learning Interview Questions & Answers for Data Scientists](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/blob/main/Deep%20Learning%20Questions%20&%20Answers%20for%20Data%20Scientists.md)
+The [figure collection](Figures/) includes diagrams of joins, cross-validation and classification metrics. Some links inside the topic files return to the original repository.
+
+## Further reading from the original series
+
+[Collected articles](https://youssefraafat57.medium.com/list/data-science-interview-questions-6789a80bdb14) · [Contributors](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/graphs/contributors)
+
 * [Top LLM Interview Questions & Answers for Data Scientists](https://levelup.gitconnected.com/top-large-language-models-llms-interview-questions-answers-d7b83f94c4e?sk=ba9875db71eb42aa0c5fa717f2dd7bd0)
 * [Top Computer Vision Interview Questions & Answers for Data Scientists Part 1](https://levelup.gitconnected.com/top-computer-vision-interview-questions-answers-part-1-7eddf45cfdf7?sk=f0b106cf3aab70fa27f07c61d5bc3965)
 * [Top Computer Vision Interview Questions & Answers for Data Scientists Part 2](https://levelup.gitconnected.com/top-computer-vision-interview-questions-answers-part-2-107244fc4289?sk=661863bf1a32af631451c9b43bce8868)
 * [Top Computer Vision Interview Questions & Answers for Data Scientists Part 3](https://levelup.gitconnected.com/top-computer-vision-interview-questions-answers-part-3-1e43909131b2?sk=9a10e41649c4c6a2088903e4d2db2a72)
-* [Statistics Interview Questions & Answers for Data Scientists](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/blob/main/Statistics%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md) 
-* [Probability Interview Questions & Answers for Data Scientists](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/blob/main/Probability%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md) 
-* [Python Interview Questions & Answers for Data Scientists](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/blob/main/Python%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md)
-* [SQL & DB Interview Questions & Answers for Data Scientists](https://github.com/youssefHosni/Data-Science-Interview-Questions-Answers/blob/main/SQL%20%26%20DB%20Interview%20Questions%20%26%20Answers%20for%20Data%20Scientists.md)
-* [Resume Based Questions](https://github.com/youssefHosni/Data-Science-Interview-Questions/blob/main/Resume%20Based%20Questions.md)
